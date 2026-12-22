@@ -112,6 +112,31 @@ final class delegatedsection_test extends \advanced_testcase {
     }
 
     /**
+     * Between the arrival of new code and the site's upgrade the site default isn't stored yet.
+     * A subsection without its own display mode must then list its activities, not link to its own parent tab.
+     *
+     * It needs its own process: the format keeps its section options, with the default, in a static variable.
+     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    public function test_missing_site_default_lists_the_activities(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        unset_config('defaultsubsectionsdisplay', 'format_onetopic');
+        [$course, , $parentsection, $subsectioninfo] = $this->create_summary_subsection();
+        $DB->delete_records('course_format_options', ['sectionid' => $subsectioninfo->id, 'name' => 'displaymode']);
+        rebuild_course_cache($course->id, true);
+        $format = course_get_format($course);
+        $subsectioninfo = get_fast_modinfo($course)->get_section_info_by_id($subsectioninfo->id, MUST_EXIST);
+
+        [, $html] = $this->render_subsection($course, $format, $subsectioninfo, $parentsection->section, false);
+
+        $this->assertSame(\format_onetopic::SUBSECTIONSDISPLAY_LIST, $subsectioninfo->displaymode);
+        $this->assertStringContainsString('Inside page', $html);
+        $this->assertStringNotContainsString('section-summary-activities', $html);
+    }
+
+    /**
      * On the parent tab the subsection is a summary card with a link and no activity list.
      */
     public function test_summary_on_parent_section_exports_activity_counter(): void {

@@ -63,7 +63,7 @@ class delegatedsection extends delegatedsection_base {
             $mode = get_config('format_onetopic', 'defaultsubsectionsdisplay');
         }
 
-        return $mode ?? \format_onetopic::SUBSECTIONSDISPLAY_LIST;
+        return $mode ?: \format_onetopic::SUBSECTIONSDISPLAY_LIST;
     }
 
     /**
