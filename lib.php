@@ -915,7 +915,7 @@ class format_onetopic extends core_courseformat\base {
 
             $mode = get_config('format_onetopic', 'defaultsubsectionsdisplay');
             $sectionformatoptions['displaymode'] = [
-                'default' => $mode ?? self::SUBSECTIONSDISPLAY_LIST,
+                'default' => $mode ?: self::SUBSECTIONSDISPLAY_LIST,
                 'type' => PARAM_TEXT,
                 // Used by get_view_url(); omit cachedefault because the site default is not static.
                 'cache' => true,
@@ -970,7 +970,7 @@ class format_onetopic extends core_courseformat\base {
             if ($subsection) {
                 $mode = get_config('format_onetopic', 'defaultsubsectionsdisplay');
                 $sectionformatoptionsedit['displaymode'] = [
-                    'default' => $mode ?? self::SUBSECTIONSDISPLAY_LIST,
+                    'default' => $mode ?: self::SUBSECTIONSDISPLAY_LIST,
                     'type' => PARAM_TEXT,
                     'label' => new lang_string('displaymode', 'format_onetopic'),
                     'element_type' => 'select',
